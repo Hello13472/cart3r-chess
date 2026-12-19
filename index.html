@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101713">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CART3R CHESS">
+  <meta name="description" content="A mobile-friendly chess game that runs in your browser.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>CART3R CHESS</title>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">MOBILE CHESS</p>
+        <h1>CART3R <span>CHESS</span></h1>
+      </div>
+      <button id="themeBtn" class="icon-btn" aria-label="Toggle color theme" title="Toggle theme">◐</button>
+    </header>
+
+    <section class="game-panel" aria-label="Chess game">
+      <div class="game-meta">
+        <div class="player"><span class="player-dot black"></span><span>BLACK</span></div>
+        <span id="blackCaptured" class="captured" aria-label="Black captured pieces"></span>
+      </div>
+
+      <div class="status-row">
+        <span id="status" role="status" aria-live="polite">White to move</span>
+        <span id="turnBadge" class="turn-badge">WHITE</span>
+      </div>
+
+      <div id="board" class="board" role="grid" aria-label="Chessboard"></div>
+
+      <div class="game-meta bottom-player">
+        <div class="player"><span class="player-dot white"></span><span>WHITE</span></div>
+        <span id="whiteCaptured" class="captured" aria-label="White captured pieces"></span>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Game controls">
+      <button id="undoBtn" class="control secondary">↶ <span>Undo</span></button>
+      <button id="newBtn" class="control primary">＋ <span>New game</span></button>
+      <button id="flipBtn" class="control secondary">⇅ <span>Flip</span></button>
+    </section>
+
+    <section class="details">
+      <div class="section-heading">
+        <h2>Move history</h2>
+        <button id="copyPgnBtn" class="text-btn">Copy PGN</button>
+      </div>
+      <div id="moves" class="moves" aria-live="polite">No moves yet.</div>
+      <div class="section-heading fen-heading">
+        <h2>Position</h2>
+        <button id="copyFenBtn" class="text-btn">Copy FEN</button>
+      </div>
+      <p id="fen" class="fen"></p>
+    </section>
+
+    <footer>Independent chess app · Local games · No Chess.com account access</footer>
+  </main>
+
+  <dialog id="promotionDialog" class="promotion-dialog">
+    <form method="dialog">
+      <h2>Promote pawn</h2>
+      <p>Choose a piece:</p>
+      <div class="promotion-options">
+        <button value="q" aria-label="Promote to queen">♕</button>
+        <button value="r" aria-label="Promote to rook">♖</button>
+        <button value="b" aria-label="Promote to bishop">♗</button>
+        <button value="n" aria-label="Promote to knight">♘</button>
+      </div>
+      <button class="cancel-promotion" value="cancel">Cancel</button>
+    </form>
+  </dialog>
+
+  <dialog id="newGameDialog" class="confirm-dialog">
+    <form method="dialog">
+      <h2>Start a new game?</h2>
+      <p>The current game will be cleared.</p>
+      <div class="dialog-actions">
+        <button value="cancel" class="control secondary">Cancel</button>
+        <button value="confirm" class="control primary">New game</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
